@@ -1,16 +1,15 @@
 # Midterm 2: answers
 
-GitHub username:
-Session code:
-Fingerprint:
+GitHub username: little3snake
 
-> Fill in the three lines above from `my_data/DATA.md`. Do not rename headings or table columns: a script reads the numbers.
-> Write only in the empty cells and lines. Rates as 0.85 or 85 %. Numbers without thousands separators, with a
-> decimal point and a normal minus sign (-44000). Give costs to at least 4 significant digits.
+Session code: PEPPER-36
+
+Fingerprint: 2a35fe71
+
 
 ## AI-use declaration
 
-(About half a page: which assistants or tools you used and for what. If you used none, say so.)
+I used OpenAI Codex to read the assignment, run the course generator using my GitHub username and session code, and help me write the Python code and understand the errors I encountered. Finally, it reviewed my entire answers file to check that the answers were correct and consistent with the results from my Python code.
 
 ## Part 1: Agent or workflow?
 
@@ -18,36 +17,43 @@ Fingerprint:
 
 | design | uncached input tokens | cached tokens | output tokens | cost of one invoice | cost per night | cost per year |
 |---|---|---|---|---|---|---|
-| agent | | | | | | |
-| workflow | | | | | | |
+| agent | 4385 | 15179 | 1240 | 0.00968232 | 13.555248 | 4947.66552 |
+| workflow | 2081 | 1825 | 360 | 0.0032508 | 4.55112 | 1661.1588 |
+
 
 ### 1c. Success on the test invoices
 
 | design | correct (of 40) | success rate | lower | upper |
 |---|---|---|---|---|
-| agent | | | | |
-| workflow | | | | |
+| agent | 39 | 0.975 | 0.871183 | 0.995573 |
+| workflow | 28 | 0.700 | 0.545697 | 0.819253 |
 
 | design | kzt (of 16) | usd (of 12) | messy (of 12) |
 |---|---|---|---|
-| agent | | | |
-| workflow | | | |
+| agent | 15 | 12 | 12 |
+| workflow | 14 | 11 | 3 |
 
-Do the two overall intervals overlap (yes / no):
-What that lets you say (one sentence):
+
+Do the two overall intervals overlap (yes / no): no
+
+What that lets you say (one sentence): The two 95% Wilson intervals do not overlap, so the results support higher overall accuracy for the agent.
 
 ### 1d. Reliability
 
 | design | chance of 5 correct in a row | expected wrong invoices per night |
 |---|---|---|
-| agent | | |
-| workflow | | |
+| agent | 0.881096 | 35 |
+| workflow | 0.168070 | 420 |
 
 ### 1e. Decision (at most 150 words)
 
-Chosen design (agent / workflow / hybrid):
+Chosen design (agent / workflow / hybrid): hybrid
 
 (Your decision, using cost, intervals, the invoice types and reliability. Say what you give up.)
+
+I’d rely on the workflow for routine KZT and USD invoices, while letting the agent handle the difficult cases with limited permissions. Each night, the workflow costs $4.55, compared with $13.56 for the agent. Their Wilson intervals don’t overlap, pointing to better overall accuracy from the agent. The clearest difference showed up with messy invoices: the workflow handled only 3 of 12 correctly, while the agent got all 12 right.
+
+If the nightly invoice mix stays the same and each invoice goes to the right option, the hybrid approach would cost roughly $7.25 per night and leave about 105 invoices wrong. The workflow alone would make 420 errors. Using the agent for every invoice would cut errors to 35 per night, so the hybrid option costs less but gives up some accuracy.
 
 ## Part 2: The harness that says no
 
