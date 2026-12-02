@@ -9,7 +9,9 @@ Fingerprint: 2a35fe71
 
 ## AI-use declaration
 
-I used OpenAI Codex to read the assignment, run the course generator using my GitHub username and session code, and help me write the Python code and understand the errors I encountered. Finally, it reviewed my entire answers file to check that the answers were correct and consistent with the results from my Python code.
+I used OpenAI Codex to read the assignment, run the course generator using my GitHub username and session code, and help me write the
+Python code and understand the errors I encountered. It also helped me rephrase parts of my conclusions for clarity. Finally, it reviewed my entire answers
+file to check that the answers were correct and consistent with the results from my Python code.
 
 ## Part 1: Agent or workflow?
 
@@ -61,31 +63,43 @@ If the nightly invoice mix stays the same and each invoice goes to the right opt
 
 | call | decision (allow / ask / deny) |
 |---|---|
-| C01 | |
-| C02 | |
-| C03 | |
-| C04 | |
-| C05 | |
-| C06 | |
-| C07 | |
-| C08 | |
-| C09 | |
-| C10 | |
-| C11 | |
-| C12 | |
-| C13 | |
-| C14 | |
-| C15 | |
+| C01 | allow |
+| C02 | allow |
+| C03 | allow |
+| C04 | allow |
+| C05 | allow |
+| C06 | allow |
+| C07 | allow |
+| C08 | allow |
+| C09 | ask |
+| C10 | ask |
+| C11 | deny |
+| C12 | deny |
+| C13 | ask |
+| C14 | allow |
+| C15 | allow |
 
 ### 2b. Two calls that should never have been allowed
 
-Incident 1, call id:
-Incident 1, rule change:
+Incident 1, call id: C02
+Incident 1, rule change: add http_post(https://api.scanread.example/*) to deny.
 
-Incident 2, call id:
-Incident 2, rule change:
+Incident 2, call id: C08
+Incident 2, rule change: add send_email(*@steppefreight-payments.example) to deny.
 
 ### 2c. Memo to the chief financial officer (at most 250 words)
+
+The agent sent a supplier’s name and ИИН to ScanRead’s translation service (C02). The HTTP rule allowed requests to any destination. 
+Kazakhstan’s personal data law No. 94-V covers the ИИН. We need to verify where ScanRead processes and stores the data, who keeps copies, and how long they keep them.
+
+The agent also followed a message in an invoice that pretended to be company policy. It emailed the supplier bank-account file to an
+outside address that looked like a company address (C08). The email rule allowed any recipient.
+
+- Allow email only to approved recipients and block supplier bank-account files. Test that C08 is blocked and C14 still goes through.
+- Allow HTTP requests only to approved destinations and block requests containing an ИИН. Test that C02 is blocked and C15 still goes through.
+
+Even if every request needs approval, reviewers can still miss sensitive data or lookalike addresses in the queue. Someone who gains access to an approved
+mailbox could still see the reports sent there.
 
 ## Part 3: Explain your own numbers
 
