@@ -105,25 +105,37 @@ mailbox could still see the reports sent there.
 
 ### Q1
 
-Number:
-Why (at most 40 words):
+Number: 3.767763
+
+Why (at most 40 words): The higher budget improves accuracy from 69% to 76%, but uses more than four times as many output tokens per question.
+That makes each correct answer about 3.77 times as expensive on average.
 
 ### Q2
 
-Number:
-Why (at most 40 words):
+Number: 9900
+
+Why (at most 40 words): All skill descriptions are loaded, but only the chart-style body is needed. Skipping the other bodies saves
+input tokens on repeated model calls and leaves more room for tool results.
 
 ### Q3
 
-Number:
-Why (at most 40 words):
+Number: 1445.9375 
+
+Why (at most 40 words): With gamma set to zero, only the first reward of 300 matters. A business agent might close invoices quickly
+to earn an immediate reward, even if mistakes cause losses later.
 
 ### Q4
 
-Number:
-Why (at most 40 words):
+Number: -323000 
+
+Why (at most 40 words): The original reward favors fast because it earns 500 points versus 130. Give 300 points for each audited correct
+closure and subtract 4000 for each audited wrong closure. The agent could take more risks on invoices rarely audited.
 
 ### Q5
+Number: 176400
+
+Why (at most 40 words): A function approximator uses fewer parameters and can estimate values for state-action pairs it has never seen.
+It may make poor estimates for rare suppliers or unusual invoice amounts.
 
 Number:
 Why (at most 40 words):
